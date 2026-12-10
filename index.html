@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CET-6 词汇" />
+  <meta name="theme-color" id="meta-theme-color" content="#f6f7fb" />
   <title>CET-6 FlashMaster 1600 · 六级核心拓展词汇边测边背</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232563eb'/><stop offset='100%' stop-color='%237c3aed'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='26'>C6</text></svg>" />
   <style>
@@ -12,6 +16,7 @@
       --surface-2: #f1f4f9;
       --border: #e2e8f0;
       --text: #0f172a;
+      --text-2: #334155;
       --muted: #64748b;
       --primary: #2563eb;
       --primary-soft: #eff6ff;
@@ -24,18 +29,51 @@
       --rose-soft: #fef2f2;
       --violet: #7c3aed;
       --violet-soft: #f5f3ff;
+      --portal-bg: linear-gradient(135deg, rgba(55, 48, 163, 0.12), rgba(194, 65, 12, 0.12));
+      --portal-border: rgba(55, 48, 163, 0.28);
+      --portal-text: #3730a3;
       --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
       --radius: 16px;
+      --fs: 1;
+      --header-h: 58px;
+      --bottom-h: 64px;
     }
+
+    [data-theme="sepia"] {
+      --bg: #f4ede0;
+      --surface: #fcf8ef;
+      --surface-2: #ede4d2;
+      --border: #ded2bc;
+      --text: #2a2118;
+      --text-2: #4a3d2f;
+      --muted: #786958;
+      --primary: #2452b5;
+      --primary-soft: #e6eefc;
+      --primary-hover: #1b3f8f;
+      --emerald: #0b7a53;
+      --emerald-soft: #e1f4ec;
+      --amber: #b45309;
+      --amber-soft: #faeed5;
+      --rose: #be123c;
+      --rose-soft: #fae4e8;
+      --violet: #6d28d9;
+      --violet-soft: #efe8fc;
+      --portal-bg: linear-gradient(135deg, rgba(180, 83, 9, 0.13), rgba(55, 48, 163, 0.1));
+      --portal-border: rgba(180, 83, 9, 0.34);
+      --portal-text: #9a3412;
+      --shadow: 0 10px 28px -12px rgba(56, 40, 20, 0.14);
+    }
+
     [data-theme="dark"] {
       --bg: #0b1120;
       --surface: #111827;
       --surface-2: #1e293b;
       --border: #273449;
       --text: #f1f5f9;
+      --text-2: #cbd5e1;
       --muted: #94a3b8;
       --primary: #60a5fa;
-      --primary-soft: rgba(96, 165, 250, 0.14);
+      --primary-soft: rgba(96, 165, 250, 0.15);
       --primary-hover: #3b82f6;
       --emerald: #34d399;
       --emerald-soft: rgba(52, 211, 153, 0.14);
@@ -45,96 +83,275 @@
       --rose-soft: rgba(248, 113, 113, 0.14);
       --violet: #a78bfa;
       --violet-soft: rgba(167, 139, 250, 0.14);
-      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --portal-bg: linear-gradient(135deg, rgba(129, 140, 248, 0.18), rgba(251, 146, 60, 0.16));
+      --portal-border: rgba(129, 140, 248, 0.35);
+      --portal-text: #c7d2fe;
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.58);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
-      transition: background 0.25s, color 0.25s;
+      min-height: 100dvh;
+      overflow-x: clip;
+      transition: background 0.24s ease, color 0.24s ease;
     }
 
-    /* Top Nav */
+    button, a, input, select, label { touch-action: manipulation; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+
+    /* ================= TOP HEADER ================= */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 60;
       background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+      transition: transform 0.25s ease, opacity 0.22s ease;
     }
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      max-width: 1180px; margin: 0 auto; padding: 9px 16px;
+      min-height: var(--header-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .brand {
+      display: flex; align-items: center; gap: 9px; font-weight: 850; font-size: 17px;
+      letter-spacing: -0.3px; flex-shrink: 0; cursor: pointer;
+    }
     .brand-badge {
       background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 9px;
+      color: #fff; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 9px;
+      letter-spacing: 0.3px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .brand-sub { font-size: 15.5px; }
+
+    .tabs { display: flex; gap: 4px; align-items: center; }
     .tab-btn {
       border: 1px solid transparent; background: transparent; color: var(--muted);
-      padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
-      transition: all 0.18s;
+      padding: 8px 13px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all 0.16s; white-space: nowrap;
     }
-    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
-    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 28%, transparent); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .tab-btn.active {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .portal-btn {
+      background: var(--portal-bg);
+      border: 1px solid var(--portal-border);
+      color: var(--portal-text);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap; transition: all 0.16s; min-height: 36px;
+    }
     .icon-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 6px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 36px; white-space: nowrap; text-decoration: none;
     }
-    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .focus-toggle-btn {
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+      background: var(--primary-soft); color: var(--primary);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; min-height: 36px; white-space: nowrap;
+      transition: all 0.15s;
+    }
 
-    main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    @media (hover: hover) {
+      .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+      .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+      .portal-btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+      .focus-toggle-btn:hover { background: var(--primary); color: #fff; }
+    }
+
+    /* ================= BOTTOM NAVIGATION DOCK (TABLET PORTRAIT & MOBILE) ================= */
+    .bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 65;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px max(8px, env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .bnav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 4px; border-radius: 12px; cursor: pointer; font-size: 11px; font-weight: 700;
+      min-height: 48px; transition: all 0.15s;
+    }
+    .bnav-btn .bnav-ico { font-size: 18px; line-height: 1.1; }
+    .bnav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* ================= FOCUS MODE ================= */
+    .focus-top-line {
+      display: none; position: fixed; top: 0; left: 0; right: 0; height: 3.5px; z-index: 95;
+      background: color-mix(in srgb, var(--border) 60%, transparent);
+    }
+    .focus-top-line-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--emerald));
+      transition: width 0.3s ease;
+    }
+    .focus-dock {
+      display: none;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 90;
+      align-items: center; gap: 6px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 7px;
+      box-shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.22);
+    }
+    .focus-pill-btn {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 750;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 34px;
+    }
+    .focus-pill-btn.exit {
+      background: var(--primary); color: #fff; padding: 6px 13px;
+    }
+    .focus-study-strip {
+      display: none;
+      max-width: 820px; margin: 0 auto 12px;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    body.focus-mode header,
+    body.focus-mode .bottom-nav,
+    body.focus-mode .study-topbar,
+    body.focus-mode .kbd-hints {
+      display: none !important;
+    }
+    body.focus-mode .focus-dock { display: flex; }
+    body.focus-mode .focus-top-line { display: block; }
+    body.focus-mode #view-study.active .focus-study-strip { display: flex; }
+    body.focus-mode main {
+      padding-top: max(62px, calc(env(safe-area-inset-top) + 54px));
+      padding-bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px));
+    }
+    body.focus-mode .card-stage,
+    body.focus-mode .study-progress-wrap {
+      max-width: 820px;
+    }
+    body.focus-mode .sticky-action-bar {
+      bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    /* ================= SETTINGS DRAWER / SHEET ================= */
+    .sheet-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(4px);
+      align-items: flex-start; justify-content: flex-end;
+      padding: max(16px, env(safe-area-inset-top)) 16px 16px;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: min(370px, 100%);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.32);
+      padding: 18px 20px 20px;
+      animation: sheetIn 0.18s ease;
+    }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .sheet-title { font-size: 16px; font-weight: 850; }
+    .sheet-sec { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .sheet-sec:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .sheet-lbl { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+    .seg-row { display: grid; gap: 6px; }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-opt {
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      border-radius: 11px; padding: 9px 6px; font-size: 13px; font-weight: 750;
+      cursor: pointer; text-align: center; transition: all 0.15s; min-height: 40px;
+    }
+    .seg-opt.active {
+      border-color: var(--primary); background: var(--primary-soft); color: var(--primary);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 80px; }
     .view { display: none; animation: fadeIn 0.2s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Stats Hero */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 20px; box-shadow: var(--shadow);
+      padding: 16px 18px; box-shadow: var(--shadow);
     }
-    .stat-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .stat-val { font-size: 28px; font-weight: 800; margin: 4px 0; display: flex; align-items: baseline; gap: 8px; }
+    .stat-label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 26px; font-weight: 850; margin: 3px 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .stat-sub { font-size: 12px; color: var(--muted); }
     .bar-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.35s ease; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--emerald)); transition: width 0.35s ease; }
 
     /* Resume Banner */
     .resume-banner {
-      background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.09));
-      border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
-      border-radius: var(--radius); padding: 18px 22px; margin-bottom: 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, var(--surface)), color-mix(in srgb, var(--violet) 9%, var(--surface)));
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .btn {
-      border: none; border-radius: 11px; padding: 10px 18px; font-size: 14px; font-weight: 700;
-      cursor: pointer; transition: all 0.16s; display: inline-flex; align-items: center; gap: 7px;
+      border: none; border-radius: 11px; padding: 10px 16px; font-size: 14px; font-weight: 750;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-emerald { background: var(--emerald); color: #fff; }
     .btn-amber { background: var(--amber); color: #fff; }
     .btn-rose { background: var(--rose); color: #fff; }
-    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 9px; }
+    .btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 9px; min-height: 36px; }
+    @media (hover: hover) {
+      .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+      .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    }
+
+    /* Tier Filter Bar */
+    .tier-filter-bar {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .tier-filter-bar::-webkit-scrollbar { display: none; }
+    .chip-tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 750;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; min-height: 38px; transition: all 0.15s;
+    }
+    .chip-tab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
 
     /* Tier Section & Unit Grid */
     .tier-header {
-      display: flex; align-items: center; justify-content: space-between; margin: 26px 0 12px; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; margin: 20px 0 12px; gap: 10px; flex-wrap: wrap;
     }
-    .tier-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .tier-title { font-size: 16.5px; font-weight: 850; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
-      font-size: 12px; font-weight: 700;
+      font-size: 12px; font-weight: 750;
     }
     .pill-blue { background: var(--primary-soft); color: var(--primary); }
     .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
@@ -142,219 +359,379 @@
     .pill-rose { background: var(--rose-soft); color: var(--rose); }
     .pill-violet { background: var(--violet-soft); color: var(--violet); }
 
-    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
     .unit-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; cursor: pointer; transition: all 0.18s; position: relative;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 15px 16px; cursor: pointer; transition: all 0.16s;
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .unit-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    @media (hover: hover) {
+      .unit-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    }
     .unit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .unit-num { font-size: 12px; font-weight: 800; color: var(--primary); }
-    .unit-topic { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .unit-num { font-size: 12px; font-weight: 850; color: var(--primary); letter-spacing: 0.3px; }
+    .unit-topic { font-size: 15px; font-weight: 750; margin-top: 2px; line-height: 1.4; }
     .unit-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
-    .unit-actions { display: flex; gap: 6px; margin-top: 4px; }
-    .unit-actions button { flex: 1; justify-content: center; }
+    .unit-actions { display: flex; gap: 7px; margin-top: 6px; }
+    .unit-actions button { flex: 1; }
 
-    /* Study / Flashcard Workspace */
+    /* ================= STUDY / FLASHCARD WORKSPACE ================= */
     .study-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 11px 14px;
     }
-    .mode-switch { display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 11px; gap: 4px; }
+    .study-unit-sel {
+      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13.5px; font-weight: 750;
+      max-width: 240px; outline: none; min-height: 36px;
+    }
+    .mode-switch {
+      display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 11px; gap: 3px;
+    }
     .mode-pill {
-      border: none; background: transparent; color: var(--muted); padding: 6px 13px; border-radius: 8px;
-      font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+      border: none; background: transparent; color: var(--muted); padding: 7px 13px; border-radius: 8px;
+      font-size: 13px; font-weight: 750; cursor: pointer; transition: all 0.15s; min-height: 34px; white-space: nowrap;
     }
-    .mode-pill.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .mode-pill.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
 
-    .study-progress-wrap { max-width: 780px; margin: 0 auto 14px; }
-    .study-progress-info { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .toggle-pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 750;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 34px;
+      transition: all 0.15s; white-space: nowrap;
+    }
+    .toggle-pill.on {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
 
-    .card-stage { max-width: 780px; margin: 0 auto; }
+    .study-progress-wrap { max-width: 780px; margin: 0 auto 12px; }
+    .study-progress-info {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 700;
+    }
+
+    .card-stage { max-width: 780px; margin: 0 auto; position: relative; }
     .flashcard {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      box-shadow: var(--shadow); padding: 30px 32px; min-height: 410px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); padding: 26px 28px; min-height: 380px;
       display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      will-change: transform;
     }
-    .word-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .word-title { font-size: 40px; font-weight: 850; letter-spacing: -0.8px; line-height: 1.15; }
-    .ipa-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .flashcard.swiping { transition: none; }
+
+    .word-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .word-title {
+      font-size: calc(38px * var(--fs)); font-weight: 850; letter-spacing: -0.8px; line-height: 1.15;
+      word-break: break-word;
+    }
+    .ipa-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .ipa-btn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      padding: 4px 11px; border-radius: 999px; font-size: 13px; font-family: "Segoe UI", Consolas, monospace;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+      padding: 7px 13px; border-radius: 999px; font-size: calc(13.5px * var(--fs));
+      font-family: "Segoe UI", Consolas, monospace;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+      min-height: 38px;
     }
-    .ipa-btn:hover { border-color: var(--primary); color: var(--primary); }
     .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 
     .front-hint {
-      margin: 44px 0; padding: 28px; text-align: center;
-      border: 1.5px dashed var(--border); border-radius: 14px; background: var(--surface-2);
+      margin: 34px 0 18px; padding: 34px 22px; text-align: center;
+      border: 1.5px dashed var(--border); border-radius: 16px; background: var(--surface-2);
       cursor: pointer; transition: border-color 0.18s;
     }
-    .front-hint:hover { border-color: var(--primary); }
-    .front-hint p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .front-hint .hint-main { font-size: calc(16px * var(--fs)); font-weight: 750; }
+    .front-hint p { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
 
-    .back-details { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .back-details { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px; }
     .sense-item {
-      background: var(--surface-2); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px;
+      background: var(--surface-2); border-radius: 13px; padding: 13px 15px; margin-bottom: 10px;
       border-left: 3.5px solid var(--primary);
     }
     .sense-item.trap { border-left-color: var(--amber); }
-    .sense-def { font-weight: 700; font-size: 15px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .sense-def {
+      font-weight: 750; font-size: calc(15.5px * var(--fs));
+      display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; line-height: 1.5;
+    }
     .pos-tag {
-      font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 6px;
+      font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
       background: var(--primary-soft); color: var(--primary); font-family: Consolas, monospace;
     }
     .sense-ex {
-      margin-top: 6px; font-size: 14.5px; color: var(--text); font-style: italic;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-top: 7px; font-size: calc(15px * var(--fs)); color: var(--text); font-style: italic;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; line-height: 1.58;
     }
-    .sense-zh { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+    .sense-zh { font-size: calc(13.8px * var(--fs)); color: var(--muted); margin-top: 3px; }
     .mini-speak {
-      border: none; background: transparent; color: var(--primary); cursor: pointer;
-      font-size: 14px; padding: 2px 5px; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid transparent; background: var(--surface); color: var(--primary); cursor: pointer;
+      font-size: 15px; padding: 6px 9px; border-radius: 9px; flex-shrink: 0; min-width: 36px; min-height: 36px;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .mini-speak:hover { background: var(--primary-soft); }
 
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
-    .meta-box { background: var(--surface-2); border-radius: 11px; padding: 10px 13px; font-size: 13.5px; }
-    .meta-box h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-top: 12px; }
+    .meta-box { background: var(--surface-2); border-radius: 12px; padding: 11px 13px; font-size: calc(13.5px * var(--fs)); }
+    .meta-box h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
-    .chip { background: var(--surface); border: 1px solid var(--border); padding: 2px 8px; border-radius: 7px; font-size: 12.5px; }
+    .chip { background: var(--surface); border: 1px solid var(--border); padding: 3px 9px; border-radius: 7px; font-size: calc(12.5px * var(--fs)); }
 
-    .rate-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; padding-top: 16px;
-      border-top: 1px solid var(--border);
+    /* Sticky Thumb-Reachable Action Bar */
+    .sticky-action-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 40;
+      margin-top: 14px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.2);
     }
+    .rate-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .rate-btn {
-      border: 1.5px solid transparent; border-radius: 12px; padding: 12px 10px; font-weight: 700;
-      font-size: 14px; cursor: pointer; transition: all 0.16s; text-align: center;
+      border: 1.5px solid transparent; border-radius: 12px; padding: 11px 8px; font-weight: 800;
+      font-size: 14px; cursor: pointer; transition: all 0.15s; text-align: center; min-height: 54px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .rate-btn small { display: block; font-size: 11.5px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
-    .rate-hard { background: var(--rose-soft); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 28%, transparent); }
-    .rate-hard:hover { background: var(--rose); color: #fff; }
-    .rate-mid { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 28%, transparent); }
-    .rate-mid:hover { background: var(--amber); color: #fff; }
-    .rate-easy { background: var(--emerald-soft); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 28%, transparent); }
-    .rate-easy:hover { background: var(--emerald); color: #fff; }
+    .rate-btn small { display: block; font-size: 11px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+    .rate-hard { background: var(--rose-soft); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 30%, transparent); }
+    .rate-mid { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+    .rate-easy { background: var(--emerald-soft); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 30%, transparent); }
+    @media (hover: hover) {
+      .rate-hard:hover { background: var(--rose); color: #fff; }
+      .rate-mid:hover { background: var(--amber); color: #fff; }
+      .rate-easy:hover { background: var(--emerald); color: #fff; }
+    }
+
+    .nav-strip {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px;
+    }
 
     /* Quiz styles */
-    .quiz-options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+    .quiz-options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
     .quiz-opt {
-      text-align: left; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 14.5px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s; display: flex; align-items: baseline; gap: 10px;
+      text-align: left; padding: 14px 16px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: calc(15px * var(--fs)); font-weight: 650;
+      cursor: pointer; transition: all 0.15s; display: flex; align-items: baseline; gap: 10px; min-height: 52px;
     }
-    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
     .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
     .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
     .opt-key {
-      font-family: Consolas, monospace; font-size: 12px; font-weight: 800;
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 850;
       padding: 2px 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .cloze-box {
-      background: var(--surface-2); border-radius: 14px; padding: 20px; margin-top: 18px;
+      background: var(--surface-2); border-radius: 14px; padding: 18px; margin-top: 16px;
       border-left: 4px solid var(--violet);
     }
-    .cloze-sentence { font-size: 18px; font-weight: 600; line-height: 1.7; }
+    .cloze-sentence { font-size: calc(18px * var(--fs)); font-weight: 650; line-height: 1.72; }
     .cloze-blank {
       display: inline-block; min-width: 110px; border-bottom: 2.5px solid var(--primary);
       color: var(--primary); text-align: center; font-family: Consolas, monospace; padding: 0 6px;
     }
-    .spell-row { display: flex; gap: 10px; margin-top: 16px; }
+    .spell-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     .spell-input {
-      flex: 1; padding: 12px 15px; border-radius: 11px; border: 1.5px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 16px; font-weight: 700; outline: none;
+      flex: 1; min-width: 190px; padding: 12px 14px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 16px; font-weight: 750; outline: none;
+      min-height: 46px;
     }
     .spell-input:focus { border-color: var(--primary); }
 
     .kbd-hints {
-      text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px;
+      text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px;
       display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .touch-hint {
+      display: none; text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; font-weight: 600;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .kbd-hints { display: none !important; }
+      .touch-hint { display: block; }
     }
     kbd {
       background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
       padding: 1px 6px; font-family: Consolas, monospace; font-size: 11.5px;
     }
 
-    /* Dictionary & Writing Views */
+    /* ================= DICTIONARY & RESOURCES ================= */
     .filter-bar {
-      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
-      background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 14px;
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border); padding: 12px; border-radius: 15px;
+      align-items: center;
     }
     .search-input, .select-input {
       padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 14px; outline: none;
+      background: var(--surface-2); color: var(--text); font-size: 14px; outline: none; min-height: 40px;
     }
-    .search-input { flex: 1; min-width: 220px; }
+    .search-input { flex: 1; min-width: 200px; }
     .search-input:focus, .select-input:focus { border-color: var(--primary); }
 
     .dict-list { display: flex; flex-direction: column; gap: 10px; }
     .dict-row {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-      padding: 14px 18px; transition: border-color 0.15s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; transition: border-color 0.15s;
     }
-    .dict-row:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
     .dict-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; cursor: pointer; }
-    .dict-word { font-size: 19px; font-weight: 800; }
-    .dict-brief { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .dict-word { font-size: calc(19px * var(--fs)); font-weight: 850; }
+    .dict-brief {
+      font-size: calc(13.8px * var(--fs)); color: var(--text-2); margin-top: 5px; line-height: 1.55;
+      cursor: pointer; transition: filter 0.18s;
+    }
+    .dict-brief.masked { filter: blur(6px); user-select: none; }
+    .dict-row.peeked .dict-brief.masked,
+    .dict-row.open .dict-brief.masked { filter: none; user-select: text; }
     .dict-expand { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
     .dict-row.open .dict-expand { display: block; }
+    .dict-status-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); align-items: center; }
 
-    /* Writing Drill Cards */
-    .writing-topic-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
     .phrase-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-      padding: 14px 16px; cursor: pointer; transition: all 0.15s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px;
     }
-    .phrase-card:hover { border-color: var(--primary); }
     .phrase-en { font-size: 15.5px; font-weight: 800; color: var(--primary); }
-    .phrase-zh { font-size: 14px; font-weight: 600; margin-top: 3px; }
-    .phrase-ex { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 6px; }
-    .masked { filter: blur(6px); user-select: none; transition: filter 0.2s; }
-    .phrase-card.revealed .masked { filter: none; }
+    .phrase-zh { font-size: 13.5px; font-weight: 500; color: var(--text-2); margin-top: 4px; }
+
+    /* Back to Top & Toast */
+    .back-top-btn {
+      position: fixed; right: 16px; bottom: 84px; z-index: 55;
+      width: 42px; height: 42px; border-radius: 999px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px); color: var(--text); font-size: 17px; font-weight: 800;
+      box-shadow: var(--shadow); cursor: pointer;
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s;
+    }
+    .back-top-btn.show { opacity: 1; pointer-events: auto; transform: none; }
 
     .toast {
-      position: fixed; bottom: 24px; right: 24px; z-index: 100;
-      background: var(--text); color: var(--surface); padding: 10px 18px; border-radius: 11px;
-      font-size: 13.5px; font-weight: 600; opacity: 0; transform: translateY(10px);
-      pointer-events: none; transition: all 0.22s;
+      position: fixed; bottom: 86px; left: 50%; z-index: 150;
+      background: var(--text); color: var(--surface); padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700; opacity: 0; transform: translate(-50%, 10px);
+      pointer-events: none; transition: all 0.22s; white-space: nowrap; max-width: 92vw;
+      overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-width: 640px) {
-      .flashcard { padding: 20px 18px; min-height: 360px; }
-      .word-title { font-size: 30px; }
-      .rate-bar { grid-template-columns: 1fr; }
+    /* ================= TABLET & MOBILE RESPONSIVE ================= */
+    @media (max-width: 880px) {
+      .tabs { display: none; }
+      .bottom-nav { display: grid; }
+      main { padding: 16px 14px calc(var(--bottom-h) + 34px + env(safe-area-inset-bottom)); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sticky-action-bar { bottom: calc(var(--bottom-h) + 10px + env(safe-area-inset-bottom)); }
+      .back-top-btn { bottom: calc(var(--bottom-h) + 16px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(var(--bottom-h) + 18px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 560px) {
+      .brand-sub { display: none; }
+      .flashcard { padding: 20px 16px; min-height: 320px; border-radius: 18px; }
+      .word-title { font-size: calc(31px * var(--fs)); }
+      .rate-btn { font-size: 13px; padding: 9px 4px; }
+      .rate-btn small { font-size: 10.5px; }
+      .portal-btn span.portal-full { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <!-- Focus Mode Edge Progress Line & Floating Capsule -->
+  <div class="focus-top-line"><div class="focus-top-line-fill" id="focus-line-fill"></div></div>
+  <div class="focus-dock" id="focus-dock" role="toolbar" aria-label="专注模式控制栏">
+    <button class="focus-pill-btn" id="focus-font" title="切换阅读字号">Aa</button>
+    <button class="focus-pill-btn" id="focus-theme" title="切换护眼主题">🌙</button>
+    <button class="focus-pill-btn" id="focus-fs" title="切换浏览器全屏" style="display:none;">⛶</button>
+    <button class="focus-pill-btn exit" id="focus-exit" title="退出专注模式 (Esc)">✕ 退出专注</button>
+  </div>
+
+  <!-- Top Header -->
+  <header id="app-header">
     <div class="nav-inner">
-      <div class="brand">
+      <div class="brand" id="brand-home" title="回到学习地图">
         <span class="brand-badge">CET-6</span>
-        <span>FlashMaster 1600</span>
+        <span class="brand-sub">FlashMaster 1600</span>
       </div>
-      <nav class="tabs">
+      <nav class="tabs" aria-label="主导航">
         <button class="tab-btn active" data-view="dashboard">学习地图</button>
         <button class="tab-btn" data-view="study">边背边测</button>
         <button class="tab-btn" data-view="dictionary">词库 &amp; 错词本</button>
         <button class="tab-btn" data-view="resources">资源 &amp; Anki</button>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="btn-export" title="导出学习进度 JSON">导出进度</button>
-        <button class="icon-btn" id="btn-import" title="恢复学习进度 JSON">导入</button>
-        <input type="file" id="import-file" accept=".json" style="display:none" />
-        <button class="icon-btn" id="btn-theme" title="切换亮色/暗色主题">🌙</button>
+        <a class="portal-btn" href="https://tommy-hang.github.io/cet6-writing/" target="_blank" rel="noopener" title="直通配套六级写作与翻译精背馆">
+          ✍️ <span>写作</span><span class="portal-full">语料</span> ↗
+        </a>
+        <button class="focus-toggle-btn" id="btn-focus" title="隐藏菜单栏进入专注模式 (Shift+F)">🧘 专注</button>
+        <button class="icon-btn" id="btn-settings" title="护眼主题、字号、语速与进度备份" aria-label="外观与设置">⚙️</button>
       </div>
     </div>
   </header>
+
+  <!-- Settings & Backup Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet" role="dialog" aria-modal="true" aria-label="外观与设置">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <span class="sheet-title">⚙️ 阅读外观与备份</span>
+        <button class="icon-btn" id="btn-close-settings" style="min-height:32px;padding:4px 10px;">✕</button>
+      </div>
+
+      <div class="sheet-sec">
+        <div class="sheet-lbl">护眼主题</div>
+        <div class="seg-row seg-3" id="set-theme-row">
+          <button class="seg-opt" data-theme-val="light">☀️ 晴昼白</button>
+          <button class="seg-opt" data-theme-val="sepia">📜 暖纸</button>
+          <button class="seg-opt" data-theme-val="dark">🌙 暗夜</button>
+        </div>
+      </div>
+
+      <div class="sheet-sec">
+        <div class="sheet-lbl">卡片与例句字号</div>
+        <div class="seg-row seg-4" id="set-fs-row">
+          <button class="seg-opt" data-fs-val="0.94">紧凑</button>
+          <button class="seg-opt" data-fs-val="1">标准</button>
+          <button class="seg-opt" data-fs-val="1.1">大字</button>
+          <button class="seg-opt" data-fs-val="1.22">超大</button>
+        </div>
+      </div>
+
+      <div class="sheet-sec">
+        <div class="sheet-lbl">语音朗读偏好</div>
+        <div class="seg-row seg-2" id="set-accent-row" style="margin-bottom:8px;">
+          <button class="seg-opt" data-acc-val="en-GB">🇬🇧 默认英音</button>
+          <button class="seg-opt" data-acc-val="en-US">🇺🇸 默认美音</button>
+        </div>
+        <div class="seg-row seg-3" id="set-rate-row">
+          <button class="seg-opt" data-rate-val="0.8">0.8× 慢速</button>
+          <button class="seg-opt" data-rate-val="0.94">0.94× 标准</button>
+          <button class="seg-opt" data-rate-val="1.1">1.1× 流畅</button>
+        </div>
+      </div>
+
+      <div class="sheet-sec">
+        <div class="sheet-lbl">学习进度备份（跨设备同步）</div>
+        <div class="seg-row seg-2">
+          <button class="btn btn-outline btn-sm" id="btn-export">📤 导出 JSON</button>
+          <button class="btn btn-outline btn-sm" id="btn-import">📥 导入恢复</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none" />
+      </div>
+
+      <div class="sheet-sec">
+        <div class="sheet-lbl">直通姊妹站与开源仓库</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a class="portal-btn" href="https://tommy-hang.github.io/cet6-writing/" target="_blank" rel="noopener" style="justify-content:center;">✍️ CET-6 写作与翻译语料精背馆 ↗</a>
+          <div class="seg-row seg-2">
+            <a class="icon-btn" href="https://github.com/Tommy-hang/cet6-vocabulary" target="_blank" rel="noopener">📦 词汇仓库</a>
+            <a class="icon-btn" href="https://github.com/Tommy-hang/cet6-writing" target="_blank" rel="noopener">📦 写作仓库</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- 1. DASHBOARD -->
@@ -362,13 +739,13 @@
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">总掌握进度</div>
-          <div class="stat-val"><span id="stat-mastered">0</span><span class="stat-sub">/ <span id="stat-total">1600</span> 词</span></div>
+          <div class="stat-val"><span id="stat-mastered">0</span><span class="stat-sub">/ <span id="stat-total">1600</span></span></div>
           <div class="bar-track"><div class="bar-fill" id="bar-overall" style="width:0%"></div></div>
         </div>
         <div class="stat-card">
           <div class="stat-label">今日刷词 / 测试</div>
-          <div class="stat-val"><span id="stat-today">0</span><span class="stat-sub">次复习动作</span></div>
-          <div class="stat-sub">连续打卡 <b id="stat-streak">0</b> 天 · 保持节奏！</div>
+          <div class="stat-val"><span id="stat-today">0</span><span class="stat-sub">次复习</span></div>
+          <div class="stat-sub">连续打卡 <b id="stat-streak">0</b> 天</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">错词本 &amp; 模糊词</div>
@@ -377,21 +754,30 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">当前断点位置</div>
-          <div class="stat-val" style="font-size:21px;color:var(--primary)" id="stat-cursor">Unit 01 · #1</div>
+          <div class="stat-val" style="font-size:20px;color:var(--primary)" id="stat-cursor">Unit 01 · #1</div>
           <div class="stat-sub" id="stat-cursor-topic">熟词生义与高阶学术词</div>
         </div>
       </div>
 
       <div class="resume-banner">
         <div>
-          <h2 style="font-size:18px;font-weight:800;margin-bottom:3px;" id="resume-title">准备开启六级 1600 词顺序通关</h2>
-          <p style="font-size:13.5px;color:var(--muted);" id="resume-desc">建议先从 Tier 1（维克多较难词与熟词生义）按顺序边测边背，错词会自动回炉巩固。</p>
+          <h2 style="font-size:17.5px;font-weight:850;margin-bottom:3px;" id="resume-title">准备开启六级 1600 词顺序通关</h2>
+          <p style="font-size:13.5px;color:var(--text-2);" id="resume-desc">建议先扫雷 Tier 1（维克多较难词与熟词生义），刷词时可点击右上角「🧘 专注」隐藏全部菜单栏。</p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="btn-resume-flash">继续顺序闪卡</button>
           <button class="btn btn-outline" id="btn-resume-quiz">直接边测边背</button>
-          <button class="btn btn-outline" id="btn-drill-mistakes" style="color:var(--rose);border-color:color-mix(in srgb,var(--rose) 35%,var(--border))">专刷错词本</button>
+          <button class="btn btn-outline" id="btn-drill-traps" style="color:var(--amber);border-color:color-mix(in srgb,var(--amber) 38%,var(--border))">⚡ 专刷熟词生义</button>
+          <button class="btn btn-outline" id="btn-drill-mistakes" style="color:var(--rose);border-color:color-mix(in srgb,var(--rose) 38%,var(--border))">专刷错词本</button>
         </div>
+      </div>
+
+      <div class="tier-filter-bar" id="tier-filter-bar">
+        <button class="chip-tab active" data-tf="all">全部 32 Unit</button>
+        <button class="chip-tab" data-tf="Tier 1">Tier 1 · 熟词生义 (01–05)</button>
+        <button class="chip-tab" data-tf="Tier 2">Tier 2 · AWL 高频 (06–21)</button>
+        <button class="chip-tab" data-tf="Tier 3">Tier 3 · 主题进阶 (22–32)</button>
+        <button class="chip-tab" data-tf="unfinished">🎯 仅看未通关</button>
       </div>
 
       <div id="unit-sections"></div>
@@ -399,26 +785,35 @@
 
     <!-- 2. STUDY & TEST WORKSPACE -->
     <section id="view-study" class="view">
+      <!-- Slim Focus Strip (visible only in Focus Mode) -->
+      <div class="focus-study-strip">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pill pill-blue" id="focus-unit-pill">Unit 01</span>
+          <span style="font-size:13px;font-weight:750;color:var(--muted);" id="focus-counter-txt">1 / 50</span>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-pill active" data-mode="flashcard">闪卡</button>
+          <button class="mode-pill" data-mode="mcq">四选一</button>
+          <button class="mode-pill" data-mode="cloze">拼写</button>
+        </div>
+      </div>
+
+      <!-- Full Study Topbar (hidden in Focus Mode) -->
       <div class="study-topbar">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button class="icon-btn" id="btn-back-map">← 地图</button>
-          <div>
-            <div style="font-weight:800;font-size:15px;" id="study-unit-label">Unit 01</div>
-            <div style="font-size:12px;color:var(--muted);" id="study-queue-label">顺序模式 · 全部50词</div>
-          </div>
+          <select class="study-unit-sel" id="study-unit-sel" aria-label="切换 Unit"></select>
         </div>
         <div class="mode-switch">
           <button class="mode-pill active" data-mode="flashcard">闪卡精背</button>
           <button class="mode-pill" data-mode="mcq">四选一速测</button>
-          <button class="mode-pill" data-mode="cloze">例句填空拼写</button>
+          <button class="mode-pill" data-mode="cloze">例句填空</button>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
-            <input type="checkbox" id="chk-autospeak" checked /> 自动发音
-          </label>
-          <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
-            <input type="checkbox" id="chk-only-unmastered" /> 仅刷未掌握
-          </label>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="toggle-pill on" id="btn-autospeak" title="切换自动朗读">🔊 自动发音</button>
+          <button class="toggle-pill" id="btn-only-unmastered" title="仅刷未掌握词条">🎯 仅未掌握</button>
+          <button class="toggle-pill" id="btn-shuffle-queue" title="打乱当前队列顺序">🔀 乱序</button>
+          <button class="toggle-pill" id="btn-study-focus" title="隐藏菜单栏进入专注模式">🧘 专注</button>
         </div>
       </div>
 
@@ -432,16 +827,25 @@
 
       <div class="card-stage">
         <div class="flashcard" id="study-card"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;">
+
+        <!-- Sticky Thumb Action Bar -->
+        <div class="sticky-action-bar" id="study-sticky-bar"></div>
+
+        <div class="nav-strip">
           <button class="btn btn-outline btn-sm" id="btn-prev-card">← 上一词</button>
-          <div class="kbd-hints">
-            <span><kbd>Space</kbd> 翻面/下一题</span>
-            <span><kbd>1</kbd> 陌生</span>
-            <span><kbd>2</kbd> 模糊</span>
-            <span><kbd>3</kbd> 已掌握</span>
-            <span><kbd>A</kbd> 英音 <kbd>U</kbd> 美音</span>
-          </div>
+          <button class="btn btn-outline btn-sm" id="btn-undo-card" disabled style="opacity:0.45;">↩ 撤回</button>
           <button class="btn btn-outline btn-sm" id="btn-next-card">下一词 →</button>
+        </div>
+
+        <div class="touch-hint">轻触卡片翻面 · 左右滑动切换上下词 · 点击「🧘 专注」隐藏菜单栏</div>
+        <div class="kbd-hints">
+          <span><kbd>Space</kbd> 翻面/下一题</span>
+          <span><kbd>1</kbd> 陌生</span>
+          <span><kbd>2</kbd> 模糊</span>
+          <span><kbd>3</kbd> 已掌握</span>
+          <span><kbd>A</kbd> 英音 <kbd>U</kbd> 美音</span>
+          <span><kbd>Z</kbd> 撤回</span>
+          <span><kbd>Shift+F</kbd> 专注</span>
         </div>
       </div>
     </section>
@@ -461,71 +865,83 @@
           <option value="mastered">已掌握</option>
           <option value="trap">仅看 ⚡熟词生义</option>
         </select>
+        <button class="toggle-pill" id="btn-dict-mask" title="遮挡中文释义，点词行揭晓">🙈 遮挡释义</button>
         <button class="btn btn-primary btn-sm" id="btn-study-filtered">刷当前筛选词</button>
       </div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="dict-count">加载中...</div>
       <div class="dict-list" id="dict-list"></div>
+      <div style="text-align:center;margin-top:16px;" id="dict-more-wrap"></div>
     </section>
 
     <!-- 4. RESOURCES & ANKI DOWNLOADS -->
     <section id="view-resources" class="view">
-      <div class="resume-banner" style="margin-bottom:20px;">
+      <div class="resume-banner" style="margin-bottom:18px;">
         <div>
-          <h2 style="font-size:18px;font-weight:800;margin-bottom:4px;">配套学习资源 &amp; Anki 闪卡一键下载</h2>
-          <p style="font-size:13.5px;color:var(--muted);">全部资源均开源托管于 GitHub，支持直接导入 Anki、平板/纸质英文遮挡自测，或切换至配套写作语料站点联动冲刺。</p>
+          <h2 style="font-size:18px;font-weight:850;margin-bottom:4px;">配套学习资源 &amp; 姊妹站直通车</h2>
+          <p style="font-size:13.5px;color:var(--text-2);">全部资源开源托管于 GitHub，支持直接导入 Anki、平板/纸质自测，或一键切换至六级高分写作与翻译精背馆。</p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-primary" href="https://github.com/Tommy-hang/cet6-vocabulary" target="_blank" rel="noopener" style="text-decoration:none;">GitHub 词库仓库</a>
-          <a class="btn btn-outline" href="https://tommy-hang.github.io/cet6-writing/" target="_blank" rel="noopener" style="text-decoration:none;">配套：写作语料库 →</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://tommy-hang.github.io/cet6-writing/" target="_blank" rel="noopener">✍️ 进入写作 &amp; 翻译精背馆 ↗</a>
+          <a class="btn btn-outline" href="https://github.com/Tommy-hang/cet6-writing" target="_blank" rel="noopener">📦 写作语料仓库</a>
+          <a class="btn btn-outline" href="https://github.com/Tommy-hang/cet6-vocabulary" target="_blank" rel="noopener">📦 词汇库仓库</a>
         </div>
       </div>
 
       <div class="tier-header"><div class="tier-title"><span class="pill pill-blue">Anki 闪卡</span><span>CSV 导入包（UTF-8-BOM · 含 HTML 音标与多义排版）</span></div></div>
-      <div class="phrase-grid" style="margin-bottom:24px;">
-        <div class="phrase-card" style="cursor:default;">
+      <div class="phrase-grid" style="margin-bottom:22px;">
+        <div class="phrase-card">
           <div class="phrase-en">全部 1,600 核心拓展词（合集包）</div>
           <div class="phrase-zh">涵盖 Tier 1–3 全部 32 个 Unit，按 Unit01–Unit32 自动打标签</div>
-          <div style="margin-top:12px;"><a class="btn btn-primary btn-sm" href="./anki/CET6_%E5%85%A8%E9%83%A81600%E6%A0%B8%E5%BF%83%E6%8B%93%E5%B1%95%E8%AF%8D_Anki%E5%AF%BC%E5%85%A5.csv" download style="text-decoration:none;">⬇ 下载全量 1600 卡 CSV</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-primary btn-sm" href="./anki/CET6_%E5%85%A8%E9%83%A81600%E6%A0%B8%E5%BF%83%E6%8B%93%E5%B1%95%E8%AF%8D_Anki%E5%AF%BC%E5%85%A5.csv" download>⬇ 下载全量 1600 卡 CSV</a></div>
         </div>
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">Tier 1 · 维克多较难与熟词生义（250 词）</div>
           <div class="phrase-zh">Unit 01–05，专攻六级阅读高频熟词僻义扫雷</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier1_%E7%BB%B4%E5%85%8B%E5%A4%9A%E8%BE%83%E9%9A%BE%E4%B8%8E%E7%86%9F%E8%AF%8D%E7%94%9F%E4%B9%89250%E8%AF%8D.csv" download style="text-decoration:none;">⬇ 下载 Tier 1 CSV</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier1_%E7%BB%B4%E5%85%8B%E5%A4%9A%E8%BE%83%E9%9A%BE%E4%B8%8E%E7%86%9F%E8%AF%8D%E7%94%9F%E4%B9%89250%E8%AF%8D.csv" download>⬇ 下载 Tier 1 CSV</a></div>
         </div>
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">Tier 2 · AWL 与真题超高频（800 词）</div>
           <div class="phrase-zh">Unit 06–21，六级阅读/听力提分主力学术实词</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier2_AWL%E4%B8%8E%E7%9C%9F%E9%A2%98%E8%B6%85%E9%AB%98%E9%A2%91800%E8%AF%8D.csv" download style="text-decoration:none;">⬇ 下载 Tier 2 CSV</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier2_AWL%E4%B8%8E%E7%9C%9F%E9%A2%98%E8%B6%85%E9%AB%98%E9%A2%91800%E8%AF%8D.csv" download>⬇ 下载 Tier 2 CSV</a></div>
         </div>
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">Tier 3 · 高频进阶与八大主题（550 词）</div>
           <div class="phrase-zh">Unit 22–32，含科技 AI / 经济 / 法治 / 生态 / 医疗主题词</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier3_%E9%AB%98%E9%A2%91%E8%BF%9B%E9%98%B6%E4%B8%8E%E5%85%AB%E5%A4%A7%E4%B8%BB%E9%A2%98550%E8%AF%8D.csv" download style="text-decoration:none;">⬇ 下载 Tier 3 CSV</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="./anki/CET6_Tier3_%E9%AB%98%E9%A2%91%E8%BF%9B%E9%98%B6%E4%B8%8E%E5%85%AB%E5%A4%A7%E4%B8%BB%E9%A2%98550%E8%AF%8D.csv" download>⬇ 下载 Tier 3 CSV</a></div>
         </div>
       </div>
 
       <div class="tier-header"><div class="tier-title"><span class="pill pill-emerald">精读与自测</span><span>Markdown 精读手册 &amp; 英文遮挡自测表</span></div></div>
       <div class="phrase-grid">
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">阅读黄金同义替换矩阵 &amp; 词根速查</div>
           <div class="phrase-zh">12 组六级阅读高频同义替换矩阵 + 30 组核心词根词缀</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/blob/main/docs/04_%E9%98%85%E8%AF%BB%E9%BB%84%E9%87%91%E5%90%8C%E4%B9%89%E6%9B%BF%E6%8D%A2%E4%B8%8E%E8%AF%8D%E6%A0%B9%E9%80%9F%E6%9F%A5.md" target="_blank" rel="noopener" style="text-decoration:none;">📖 在线查阅文档</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/blob/main/docs/04_%E9%98%85%E8%AF%BB%E9%BB%84%E9%87%91%E5%90%8C%E4%B9%89%E6%9B%BF%E6%8D%A2%E4%B8%8E%E8%AF%8D%E6%A0%B9%E9%80%9F%E6%9F%A5.md" target="_blank" rel="noopener">📖 在线查阅文档</a></div>
         </div>
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">32 个 Unit 完整精读总索引</div>
           <div class="phrase-zh">按 Unit 01–32 完整呈现音标、多义、例句、近反义词与搭配</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/blob/main/docs/00_%E8%AF%8D%E6%B1%87%E5%BA%93%E6%80%BB%E7%B4%A2%E5%BC%95.md" target="_blank" rel="noopener" style="text-decoration:none;">📖 浏览 32 Unit 目录</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/blob/main/docs/00_%E8%AF%8D%E6%B1%87%E5%BA%93%E6%80%BB%E7%B4%A2%E5%BC%95.md" target="_blank" rel="noopener">📖 浏览 32 Unit 目录</a></div>
         </div>
-        <div class="phrase-card" style="cursor:default;">
+        <div class="phrase-card">
           <div class="phrase-en">英文遮挡自测表（打印 / 平板友好）</div>
           <div class="phrase-zh">Tier 1 (250) · Tier 2 (800) · Tier 3 (550) 三份双栏勾选自测表</div>
-          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/tree/main/checklists" target="_blank" rel="noopener" style="text-decoration:none;">📋 查看全部自测表</a></div>
+          <div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="https://github.com/Tommy-hang/cet6-vocabulary/tree/main/checklists" target="_blank" rel="noopener">📋 查看全部自测表</a></div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <!-- Mobile & Tablet Portrait Bottom Navigation Dock -->
+  <nav class="bottom-nav" aria-label="底部快捷导航">
+    <button class="bnav-btn active" data-view="dashboard"><span class="bnav-ico">🗺️</span><span>学习地图</span></button>
+    <button class="bnav-btn" data-view="study"><span class="bnav-ico">🃏</span><span>边背边测</span></button>
+    <button class="bnav-btn" data-view="dictionary"><span class="bnav-ico">📚</span><span>词库错词</span></button>
+    <button class="bnav-btn" data-view="resources"><span class="bnav-ico">📦</span><span>资源直通</span></button>
+  </nav>
+
+  <button class="back-top-btn" id="btn-top" aria-label="回到顶部" title="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Offline Data Bundle -->
   <script src="./data/vocab_bundle.js"></script>
@@ -540,25 +956,17 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
 
-    let state = loadState();
-    let activeQueue = [];      // array of word ids
-    let queuePos = 0;
-    let currentUnitId = state.lastUnit || 1;
-    let currentLabel = "";
-    let studyMode = "flashcard"; // flashcard | mcq | cloze
-    let cardFlipped = false;
-    let mcqAnswered = false;
-    let mcqOptions = [];
-    let clozeAnswered = false;
-    let sessionStats = { mastered: 0, retry: 0 };
-
     function defaultState() {
       return {
-        theme: "light",
-        progress: {},       // wordId -> { status: 'mastered'|'mid'|'hard', reviews: n, wrong: n, last: ts }
+        theme: "light",       // light | sepia | dark
+        fontScale: 1,         // 0.94 | 1 | 1.1 | 1.22
+        accent: "en-GB",      // en-GB | en-US
+        speechRate: 0.94,     // 0.8 | 0.94 | 1.1
+        autoSpeak: true,
+        progress: {},         // wordId -> { status, reviews, wrong, last }
         lastUnit: 1,
-        unitCursor: {},     // unitNum -> wordIndex
-        daily: {},          // 'YYYY-MM-DD' -> count
+        unitCursor: {},       // unitNum -> wordIndex
+        daily: {},            // 'YYYY-MM-DD' -> count
       };
     }
 
@@ -566,12 +974,34 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return Object.assign(defaultState(), parsed);
+        return Object.assign(defaultState(), JSON.parse(raw));
       } catch {
         return defaultState();
       }
     }
+
+    let state = loadState();
+    let activeQueue = [];
+    let queuePos = 0;
+    let currentUnitId = state.lastUnit || 1;
+    let currentLabel = "";
+    let studyMode = "flashcard"; // flashcard | mcq | cloze
+    let onlyUnmastered = false;
+    let shuffleQueue = false;
+    let cardFlipped = false;
+    let mcqAnswered = false;
+    let mcqOptions = [];
+    let clozeAnswered = false;
+    let clozeHintLen = 1;
+    let sessionStats = { mastered: 0, retry: 0 };
+    let undoStack = [];
+    let tierFilter = "all";
+    let dictMask = false;
+    let dictPageSize = 80;
+    const openDictIds = new Set();
+    let focusActive = false;
+    let wakeLock = null;
+    let cachedVoices = [];
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -585,27 +1015,150 @@
       el._t = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    function speak(text, lang = "en-GB") {
-      if (!("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = lang;
-        u.rate = 0.94;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
-
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
     }
 
+    // ================= ENHANCED TTS (iPadOS & Android friendly) =================
+    function refreshVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBestVoice(lang) {
+      if (!cachedVoices.length) refreshVoices();
+      const lower = lang.toLowerCase();
+      const exact = cachedVoices.filter(v => (v.lang || "").toLowerCase().replace("_", "-") === lower);
+      const preferred = exact.find(v => /enhanced|premium|daniel|samantha|serena|kate|google|natural/i.test(v.name));
+      return preferred || exact[0] || cachedVoices.find(v => (v.lang || "").toLowerCase().startsWith("en")) || null;
+    }
+
+    function speak(text, lang) {
+      if (!("speechSynthesis" in window)) return;
+      const targetLang = lang || state.accent || "en-GB";
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = targetLang;
+        u.rate = Number(state.speechRate) || 0.94;
+        const v = pickBestVoice(targetLang);
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    // ================= THEME, FONT & SETTINGS =================
+    const THEME_META = { light: "#f6f7fb", sepia: "#f4ede0", dark: "#0b1120" };
+    const THEME_ICONS = { light: "☀️", sepia: "📜", dark: "🌙" };
+    const THEME_CYCLE = ["light", "sepia", "dark"];
+    const FS_CYCLE = [0.94, 1, 1.1, 1.22];
+
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--fs", String(state.fontScale || 1));
+      const meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", THEME_META[state.theme] || "#f6f7fb");
+      document.getElementById("focus-theme").textContent = THEME_ICONS[state.theme] || "🌙";
+      document.getElementById("btn-autospeak").classList.toggle("on", !!state.autoSpeak);
+
+      document.querySelectorAll("#set-theme-row .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.themeVal === state.theme));
+      document.querySelectorAll("#set-fs-row .seg-opt").forEach(b => b.classList.toggle("active", Number(b.dataset.fsVal) === Number(state.fontScale)));
+      document.querySelectorAll("#set-accent-row .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.accVal === state.accent));
+      document.querySelectorAll("#set-rate-row .seg-opt").forEach(b => b.classList.toggle("active", Number(b.dataset.rateVal) === Number(state.speechRate)));
+    }
+
+    const sheet = document.getElementById("settings-sheet");
+    document.getElementById("btn-settings").onclick = () => sheet.classList.add("open");
+    document.getElementById("btn-close-settings").onclick = () => sheet.classList.remove("open");
+    sheet.onclick = (e) => { if (e.target === sheet) sheet.classList.remove("open"); };
+
+    document.querySelectorAll("#set-theme-row .seg-opt").forEach(b => {
+      b.onclick = () => { state.theme = b.dataset.themeVal; saveState(); applyPrefs(); };
+    });
+    document.querySelectorAll("#set-fs-row .seg-opt").forEach(b => {
+      b.onclick = () => { state.fontScale = Number(b.dataset.fsVal); saveState(); applyPrefs(); };
+    });
+    document.querySelectorAll("#set-accent-row .seg-opt").forEach(b => {
+      b.onclick = () => { state.accent = b.dataset.accVal; saveState(); applyPrefs(); speak("resilience", state.accent); };
+    });
+    document.querySelectorAll("#set-rate-row .seg-opt").forEach(b => {
+      b.onclick = () => { state.speechRate = Number(b.dataset.rateVal); saveState(); applyPrefs(); toast(`语速已调整为 ${state.speechRate}×`); };
+    });
+    applyPrefs();
+
+    // ================= FOCUS MODE & WAKE LOCK =================
+    async function requestWakeLock() {
+      if (!("wakeLock" in navigator) || !focusActive) return;
+      try {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { wakeLock = null; });
+      } catch {}
+    }
+    async function releaseWakeLock() {
+      if (wakeLock) {
+        try { await wakeLock.release(); } catch {}
+        wakeLock = null;
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && focusActive) requestWakeLock();
+    });
+
+    const canFullscreen = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled !== false);
+    const fsBtn = document.getElementById("focus-fs");
+    if (canFullscreen) {
+      fsBtn.style.display = "inline-flex";
+      fsBtn.onclick = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+    }
+
+    function setFocusMode(on, silent = false) {
+      focusActive = !!on;
+      document.body.classList.toggle("focus-mode", focusActive);
+      document.getElementById("btn-study-focus").classList.toggle("on", focusActive);
+      if (focusActive) {
+        requestWakeLock();
+        if (!silent) toast("已进入专注模式 · 点右上角或按 Esc 退出");
+      } else {
+        releaseWakeLock();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        if (!silent) toast("已退出专注模式");
+      }
+    }
+
+    document.getElementById("btn-focus").onclick = () => setFocusMode(!focusActive);
+    document.getElementById("btn-study-focus").onclick = () => setFocusMode(!focusActive);
+    document.getElementById("focus-exit").onclick = () => setFocusMode(false);
+    document.getElementById("focus-theme").onclick = () => {
+      const idx = (THEME_CYCLE.indexOf(state.theme) + 1) % THEME_CYCLE.length;
+      state.theme = THEME_CYCLE[idx];
+      saveState(); applyPrefs();
+      toast(state.theme === "sepia" ? "已切换暖纸护眼" : state.theme === "dark" ? "已切换暗夜模式" : "已切换晴昼白");
+    };
+    document.getElementById("focus-font").onclick = () => {
+      const idx = (FS_CYCLE.indexOf(Number(state.fontScale)) + 1) % FS_CYCLE.length;
+      state.fontScale = FS_CYCLE[idx];
+      saveState(); applyPrefs();
+      toast(`字号缩放 ${Math.round(state.fontScale * 100)}%`);
+    };
+
+    // ================= PROGRESS & STATS HELPERS =================
     function getStatus(id) {
       return (state.progress[id] && state.progress[id].status) || "unseen";
     }
 
     function recordReview(id, newStatus) {
-      const prev = state.progress[id] || { status: "unseen", reviews: 0, wrong: 0, last: 0 };
+      const prev = state.progress[id] ? { ...state.progress[id] } : { status: "unseen", reviews: 0, wrong: 0, last: 0 };
       prev.status = newStatus;
       prev.reviews = (prev.reviews || 0) + 1;
       if (newStatus === "hard") prev.wrong = (prev.wrong || 0) + 1;
@@ -633,27 +1186,18 @@
       return streak;
     }
 
-    // Theme
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
-    }
-    document.getElementById("btn-theme").onclick = () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState(); applyTheme();
-    };
-    applyTheme();
-
-    // Navigation
+    // ================= NAVIGATION =================
     function switchView(name) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(`view-${name}`).classList.add("active");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      document.querySelectorAll(".tab-btn, .bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "instant" });
       if (name === "dashboard") renderDashboard();
-      if (name === "dictionary") renderDictionary();
+      if (name === "dictionary") { dictPageSize = 80; renderDictionary(); }
       if (name === "study" && activeQueue.length === 0) startUnit(state.lastUnit || 1, studyMode);
     }
-    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.querySelectorAll(".tab-btn, .bnav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.getElementById("brand-home").onclick = () => switchView("dashboard");
     document.getElementById("btn-back-map").onclick = () => switchView("dashboard");
 
     // Export / Import
@@ -675,16 +1219,26 @@
           const obj = JSON.parse(reader.result);
           if (!obj || typeof obj.progress !== "object") throw new Error();
           state = Object.assign(defaultState(), obj);
-          saveState(); applyTheme(); renderDashboard();
+          saveState(); applyPrefs(); renderDashboard();
+          sheet.classList.remove("open");
           toast("进度导入成功！");
         } catch {
           toast("导入失败：无效的进度文件");
         }
       };
       reader.readAsText(f);
+      e.target.value = "";
     };
 
     // ================= DASHBOARD =================
+    document.querySelectorAll("#tier-filter-bar .chip-tab").forEach(b => {
+      b.onclick = () => {
+        tierFilter = b.dataset.tf;
+        document.querySelectorAll("#tier-filter-bar .chip-tab").forEach(x => x.classList.toggle("active", x === b));
+        renderDashboard();
+      };
+    });
+
     function renderDashboard() {
       const total = data.words.length;
       let mastered = 0, hard = 0, mid = 0;
@@ -711,7 +1265,6 @@
         document.getElementById("resume-title").textContent = `继续推进：Unit ${String(uInfo.unit).padStart(2, "0")} · ${uInfo.topic}`;
       }
 
-      // Group units by tier
       const tierGroups = [];
       const seenTier = new Map();
       for (const u of data.units) {
@@ -725,7 +1278,18 @@
 
       const container = document.getElementById("unit-sections");
       container.innerHTML = "";
+      let shownUnits = 0;
+
       tierGroups.forEach((g, gi) => {
+        if (tierFilter.startsWith("Tier") && !g.tier.startsWith(tierFilter)) return;
+        const filteredUnits = g.units.filter(u => {
+          if (tierFilter !== "unfinished") return true;
+          const uWords = data.words.filter(w => w.unit === u.unit);
+          const m = uWords.filter(w => getStatus(w.id) === "mastered").length;
+          return m < uWords.length;
+        });
+        if (!filteredUnits.length) return;
+
         const tWords = data.words.filter(w => w.tier === g.tier);
         const tMastered = tWords.filter(w => getStatus(w.id) === "mastered").length;
         const sec = document.createElement("div");
@@ -736,12 +1300,13 @@
               <span class="pill ${pillCls}">${esc(g.tier.split("·")[0].trim())}</span>
               <span>${esc(g.tier.includes("·") ? g.tier.split("·")[1].trim() : g.tier)}</span>
             </div>
-            <div style="font-size:13px;color:var(--muted);font-weight:700;">已掌握 ${tMastered} / ${tWords.length} 词</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:750;">已掌握 ${tMastered} / ${tWords.length} 词</div>
           </div>
           <div class="unit-grid"></div>
         `;
         const grid = sec.querySelector(".unit-grid");
-        for (const u of g.units) {
+        for (const u of filteredUnits) {
+          shownUnits++;
           const uWords = data.words.filter(w => w.unit === u.unit);
           const m = uWords.filter(w => getStatus(w.id) === "mastered").length;
           const h = uWords.filter(w => getStatus(w.id) === "hard").length;
@@ -775,10 +1340,19 @@
         }
         container.appendChild(sec);
       });
+
+      if (!shownUnits) {
+        container.innerHTML = `<div class="stat-card" style="text-align:center;padding:34px;margin-top:14px;"><b>🎉 全部 32 个 Unit 均已通关！</b><p class="stat-sub" style="margin-top:6px;">可以切换“全部 32 Unit”或点击上方专刷熟词生义进行二轮巩固。</p></div>`;
+      }
     }
 
     document.getElementById("btn-resume-flash").onclick = () => startUnit(state.lastUnit || 1, "flashcard");
     document.getElementById("btn-resume-quiz").onclick = () => startUnit(state.lastUnit || 1, "mcq");
+    document.getElementById("btn-drill-traps").onclick = () => {
+      const ids = data.words.filter(w => w.tags.some(t => t.includes("⚡")) || w.senses.some(s => s.def.includes("⚡"))).map(w => w.id);
+      if (!ids.length) { toast("未找到熟词生义词条"); return; }
+      startCustomQueue(ids, `⚡ 六级高频熟词生义专刷（${ids.length} 词）`, "flashcard");
+    };
     document.getElementById("btn-drill-mistakes").onclick = () => {
       const ids = data.words.filter(w => { const s = getStatus(w.id); return s === "hard" || s === "mid"; }).map(w => w.id);
       if (!ids.length) { toast("太棒了！目前错词本为空"); return; }
@@ -786,22 +1360,54 @@
     };
 
     // ================= STUDY ENGINE =================
+    const studyUnitSel = document.getElementById("study-unit-sel");
+    for (const u of data.units) {
+      const opt = document.createElement("option");
+      opt.value = u.unit;
+      opt.textContent = `Unit ${String(u.unit).padStart(2, "0")} · ${u.topic}`;
+      studyUnitSel.appendChild(opt);
+    }
+    function syncStudyUnitSelect(customText) {
+      let customOpt = studyUnitSel.querySelector('option[value="custom"]');
+      if (customText) {
+        if (!customOpt) {
+          customOpt = document.createElement("option");
+          customOpt.value = "custom";
+          studyUnitSel.insertBefore(customOpt, studyUnitSel.firstChild);
+        }
+        customOpt.textContent = customText;
+        studyUnitSel.value = "custom";
+      } else {
+        if (customOpt) customOpt.remove();
+        if (currentUnitId) studyUnitSel.value = String(currentUnitId);
+      }
+    }
+
+    studyUnitSel.onchange = () => {
+      if (studyUnitSel.value === "custom") return;
+      const uNum = Number(studyUnitSel.value);
+      if (uNum) startUnit(uNum, studyMode);
+    };
+
     function startUnit(unitNum, mode = "flashcard") {
       currentUnitId = unitNum;
       state.lastUnit = unitNum;
       saveState();
-      const onlyUnmastered = document.getElementById("chk-only-unmastered").checked;
+      syncStudyUnitSelect(null);
       let uWords = data.words.filter(w => w.unit === unitNum);
       if (onlyUnmastered) {
         const filtered = uWords.filter(w => getStatus(w.id) !== "mastered");
         if (filtered.length) uWords = filtered;
+        else toast("本 Unit 已全部掌握，已自动加载全量词条");
       }
       const uInfo = data.units.find(u => u.unit === unitNum);
       currentLabel = `Unit ${String(unitNum).padStart(2, "0")} · ${uInfo ? uInfo.topic : ""}`;
       activeQueue = uWords.map(w => w.id);
+      if (shuffleQueue) activeQueue.sort(() => Math.random() - 0.5);
       const savedIdx = state.unitCursor[unitNum] || 0;
-      queuePos = onlyUnmastered ? 0 : Math.min(savedIdx, Math.max(0, activeQueue.length - 1));
+      queuePos = (onlyUnmastered || shuffleQueue) ? 0 : Math.min(savedIdx, Math.max(0, activeQueue.length - 1));
       sessionStats = { mastered: 0, retry: 0 };
+      undoStack = [];
       setStudyMode(mode, false);
       switchView("study");
       renderStudyCard();
@@ -810,9 +1416,12 @@
     function startCustomQueue(ids, label, mode = "flashcard") {
       currentUnitId = null;
       currentLabel = label;
+      syncStudyUnitSelect(label);
       activeQueue = ids.slice();
+      if (shuffleQueue) activeQueue.sort(() => Math.random() - 0.5);
       queuePos = 0;
       sessionStats = { mastered: 0, retry: 0 };
+      undoStack = [];
       setStudyMode(mode, false);
       switchView("study");
       renderStudyCard();
@@ -824,15 +1433,67 @@
       if (rerender) renderStudyCard();
     }
     document.querySelectorAll('#view-study .mode-pill').forEach(p => p.onclick = () => setStudyMode(p.dataset.mode, true));
-    document.getElementById("chk-only-unmastered").onchange = () => {
+
+    document.getElementById("btn-autospeak").onclick = () => {
+      state.autoSpeak = !state.autoSpeak;
+      saveState(); applyPrefs();
+      toast(state.autoSpeak ? "已开启切换自动发音" : "已关闭自动发音");
+    };
+    document.getElementById("btn-only-unmastered").onclick = () => {
+      onlyUnmastered = !onlyUnmastered;
+      document.getElementById("btn-only-unmastered").classList.toggle("on", onlyUnmastered);
       if (currentUnitId) startUnit(currentUnitId, studyMode);
+    };
+    document.getElementById("btn-shuffle-queue").onclick = () => {
+      shuffleQueue = !shuffleQueue;
+      document.getElementById("btn-shuffle-queue").classList.toggle("on", shuffleQueue);
+      if (currentUnitId) startUnit(currentUnitId, studyMode);
+      else if (activeQueue.length) startCustomQueue(activeQueue, currentLabel, studyMode);
     };
 
     function getCurrentWord() {
-      if (!activeQueue.length) return null;
-      if (queuePos >= activeQueue.length) return null;
+      if (!activeQueue.length || queuePos >= activeQueue.length) return null;
       return wordMap.get(activeQueue[queuePos]);
     }
+
+    function updateUndoBtn() {
+      const btn = document.getElementById("btn-undo-card");
+      btn.disabled = undoStack.length === 0;
+      btn.style.opacity = undoStack.length ? "1" : "0.45";
+    }
+
+    function pushUndoSnapshot(wordId, pushedRetry) {
+      const d = todayStr();
+      undoStack.push({
+        queuePos,
+        wordId,
+        prevProgress: state.progress[wordId] ? { ...state.progress[wordId] } : null,
+        prevDaily: state.daily[d] || 0,
+        prevDayKey: d,
+        prevStats: { ...sessionStats },
+        pushedRetry,
+      });
+      if (undoStack.length > 30) undoStack.shift();
+      updateUndoBtn();
+    }
+
+    function performUndo() {
+      if (!undoStack.length) { toast("没有可撤回的操作"); return; }
+      const snap = undoStack.pop();
+      if (snap.pushedRetry && activeQueue[activeQueue.length - 1] === snap.wordId) {
+        activeQueue.pop();
+      }
+      if (snap.prevProgress) state.progress[snap.wordId] = snap.prevProgress;
+      else delete state.progress[snap.wordId];
+      state.daily[snap.prevDayKey] = snap.prevDaily;
+      sessionStats = snap.prevStats;
+      queuePos = snap.queuePos;
+      saveState();
+      updateUndoBtn();
+      renderStudyCard();
+      toast("已撤回上一条评分");
+    }
+    document.getElementById("btn-undo-card").onclick = performUndo;
 
     function renderSensesHtml(w) {
       return w.senses.map((s, i) => {
@@ -845,7 +1506,7 @@
             </div>
             <div class="sense-ex">
               <span>${esc(s.ex)}</span>
-              <button class="mini-speak" data-say="${esc(s.ex)}" title="朗读例句">🔊</button>
+              <button class="mini-speak" data-say="${esc(s.ex)}" title="朗读例句" aria-label="朗读例句">🔊</button>
             </div>
             <div class="sense-zh">${esc(s.zh)}</div>
           </div>
@@ -870,31 +1531,50 @@
           </div>
           <div class="meta-box">
             <h4>高频搭配</h4>
-            <div class="chip-wrap">${(w.colloc || []).map(x => `<span class="chip" style="color:var(--primary);font-weight:600">${esc(x)}</span>`).join("")}</div>
+            <div class="chip-wrap">${(w.colloc || []).map(x => `<span class="chip" style="color:var(--primary);font-weight:700">${esc(x)}</span>`).join("")}</div>
           </div>
         </div>
       `;
     }
 
+    function renderStickyBar(htmlStr) {
+      const bar = document.getElementById("study-sticky-bar");
+      if (!htmlStr) {
+        bar.style.display = "none";
+        bar.innerHTML = "";
+      } else {
+        bar.style.display = "block";
+        bar.innerHTML = htmlStr;
+      }
+    }
+
     function renderStudyCard() {
-      document.getElementById("study-unit-label").textContent = currentLabel || "学习模式";
-      document.getElementById("study-queue-label").textContent = `${studyMode === "flashcard" ? "顺序闪卡" : studyMode === "mcq" ? "四选一速测" : "语境例句拼写"} · 队列共 ${activeQueue.length} 词`;
       const pct = activeQueue.length ? Math.min(100, Math.round((queuePos + 1) / activeQueue.length * 100)) : 0;
       document.getElementById("study-bar").style.width = `${pct}%`;
+      document.getElementById("focus-line-fill").style.width = `${pct}%`;
       document.getElementById("study-counter").textContent = activeQueue.length ? `第 ${Math.min(queuePos + 1, activeQueue.length)} / ${activeQueue.length} 词` : "已完成";
       document.getElementById("study-session-stats").textContent = `本轮已掌握 ${sessionStats.mastered} · 需回炉 ${sessionStats.retry}`;
+      document.getElementById("focus-unit-pill").textContent = currentUnitId
+        ? `Unit ${String(currentUnitId).padStart(2, "0")}`
+        : (currentLabel.length > 14 ? currentLabel.slice(0, 14) + "…" : currentLabel || "专项刷词");
+      document.getElementById("focus-counter-txt").textContent = `${Math.min(queuePos + 1, activeQueue.length)} / ${activeQueue.length} · 掌握 ${sessionStats.mastered}`;
+      updateUndoBtn();
 
       const cardEl = document.getElementById("study-card");
+      cardEl.style.transform = "";
+      cardEl.style.opacity = "";
+
       const w = getCurrentWord();
       if (!w) {
+        renderStickyBar("");
         cardEl.innerHTML = `
-          <div style="text-align:center;margin:auto;padding:30px 10px;">
+          <div style="text-align:center;margin:auto;padding:28px 10px;">
             <div style="font-size:48px;">🎉</div>
-            <h2 style="font-size:24px;font-weight:800;margin:10px 0 6px;">本轮学习任务通关！</h2>
+            <h2 style="font-size:23px;font-weight:850;margin:10px 0 6px;">本轮学习任务通关！</h2>
             <p style="color:var(--muted);margin-bottom:22px;">本轮掌握 <b>${sessionStats.mastered}</b> 词 · 标记巩固 <b>${sessionStats.retry}</b> 词。趁热打铁切到测验模式或下一 Unit 吧！</p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               ${currentUnitId && currentUnitId < data.units.length ? `<button class="btn btn-primary" id="btn-next-unit">进入 Unit ${String(currentUnitId + 1).padStart(2, "0")} →</button>` : ""}
-              ${currentUnitId ? `<button class="btn btn-outline" id="btn-retest-unit">本 Unit 四选一验收测试</button>` : ""}
+              ${currentUnitId ? `<button class="btn btn-outline" id="btn-retest-unit">本 Unit 四选一验收</button>` : ""}
               <button class="btn btn-outline" id="btn-done-map">返回学习地图</button>
             </div>
           </div>
@@ -905,7 +1585,7 @@
         return;
       }
 
-      if (currentUnitId) {
+      if (currentUnitId && !onlyUnmastered && !shuffleQueue) {
         state.unitCursor[currentUnitId] = Math.min(queuePos, 49);
         saveState();
       }
@@ -919,9 +1599,10 @@
       cardFlipped = false;
       mcqAnswered = false;
       clozeAnswered = false;
+      clozeHintLen = 1;
 
-      if (document.getElementById("chk-autospeak").checked && studyMode !== "cloze") {
-        speak(w.word, "en-GB");
+      if (state.autoSpeak && studyMode !== "cloze") {
+        speak(w.word, state.accent);
       }
 
       if (studyMode === "flashcard") {
@@ -939,12 +1620,12 @@
                   ${w.tags.map(t => `<span class="pill ${t.includes("⚡") ? "pill-amber" : "pill-violet"}">${esc(t)}</span>`).join("")}
                 </div>
               </div>
-              <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Unit ${String(w.unit).padStart(2, "0")}</span>
+              <span style="font-size:12.5px;color:var(--muted);font-weight:750;">Unit ${String(w.unit).padStart(2, "0")}</span>
             </div>
 
             <div class="front-hint" id="flip-trigger">
-              <div style="font-size:16px;font-weight:700;">先回想它的多个释义（特别是六级熟词僻义）</div>
-              <p>点击此处或按 <kbd>Space</kbd> 揭晓一词多义、学术例句、近反义词与词形变换</p>
+              <div class="hint-main">先在脑中回想所有考义（特别注意 ⚡ 熟词僻义）</div>
+              <p>轻触卡片任意空白处或点击下方按钮揭晓释义与学术例句</p>
             </div>
 
             <div class="back-details" id="back-panel" style="display:none;">
@@ -952,20 +1633,19 @@
               ${renderMetaHtml(w)}
             </div>
           </div>
-
-          <div class="rate-bar" id="rate-bar" style="display:none;">
-            <button class="rate-btn rate-hard" data-rate="hard">1 · 陌生（回炉）<small>加入错词本，本轮末尾再考</small></button>
-            <button class="rate-btn rate-mid" data-rate="mid">2 · 模糊（巩固）<small>标为模糊，稍后复查</small></button>
-            <button class="rate-btn rate-easy" data-rate="mastered">3 · 已掌握<small>记住多义与用法，推进下词</small></button>
-          </div>
         `;
-        document.getElementById("say-uk").onclick = () => speak(w.word, "en-GB");
-        document.getElementById("say-us").onclick = () => speak(w.word, "en-US");
+        renderStickyBar(`<button class="btn btn-primary" id="btn-sticky-flip" style="width:100%;min-height:48px;font-size:15px;">👁 显示释义与例句</button>`);
+        document.getElementById("say-uk").onclick = (e) => { e.stopPropagation(); speak(w.word, "en-GB"); };
+        document.getElementById("say-us").onclick = (e) => { e.stopPropagation(); speak(w.word, "en-US"); };
         document.getElementById("flip-trigger").onclick = revealFlashcard;
-        cardEl.querySelectorAll("[data-rate]").forEach(btn => btn.onclick = () => rateAndAdvance(btn.dataset.rate));
+        document.getElementById("btn-sticky-flip").onclick = revealFlashcard;
+        cardEl.onclick = (e) => {
+          if (cardFlipped || e.target.closest("button")) return;
+          revealFlashcard();
+        };
         bindMiniSpeak(cardEl);
       } else if (studyMode === "mcq") {
-        // Build 4 options (1 right + 3 distractors from other words)
+        cardEl.onclick = null;
         const targetSense = w.senses.find(s => s.def.includes("★") || s.def.includes("⚡")) || w.senses[0];
         const correctText = `[${targetSense.pos}] ${targetSense.def}`;
         const pool = data.words.filter(x => x.id !== w.id);
@@ -1004,13 +1684,10 @@
             <div class="back-details" id="mcq-explain" style="display:none;">
               ${renderSensesHtml(w)}
               ${renderMetaHtml(w)}
-              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
-                <button class="btn btn-outline btn-sm" id="mcq-mark-hard" style="color:var(--rose)">加入错词本</button>
-                <button class="btn btn-primary" id="mcq-next">下一题 (Space) →</button>
-              </div>
             </div>
           </div>
         `;
+        renderStickyBar("");
         document.getElementById("say-uk").onclick = () => speak(w.word, "en-GB");
         document.getElementById("say-us").onclick = () => speak(w.word, "en-US");
         cardEl.querySelectorAll(".quiz-opt").forEach(btn => {
@@ -1018,7 +1695,7 @@
         });
         bindMiniSpeak(cardEl);
       } else if (studyMode === "cloze") {
-        // Pick a sense whose example contains the word or inflected stem (handles -e/-y changes)
+        cardEl.onclick = null;
         const baseStem = w.word.length >= 5 && /[ey]$/i.test(w.word) ? w.word.slice(0, -1) : w.word;
         const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const exactRe = new RegExp(`\\b${escRe(w.word)}[a-z]*\\b`, "i");
@@ -1037,35 +1714,44 @@
             <div class="word-head">
               <div>
                 <span class="pill pill-violet">语境例句拼写自测</span>
-                <span style="margin-left:8px;font-size:13px;color:var(--muted);">首字母提示：<b>${esc(w.word[0])}</b> · 共 <b>${w.word.length}</b> 字母 · <code>${esc(w.uk)}</code></span>
+                <span style="margin-left:8px;font-size:13px;color:var(--muted);">首字母：<b>${esc(w.word[0])}</b> · <b>${w.word.length}</b> 字母 · <code>${esc(w.uk)}</code></span>
               </div>
               <button class="ipa-btn" id="say-uk">🔊 听发音提示</button>
             </div>
             <div class="cloze-box">
               <div class="cloze-sentence">${maskedEx}</div>
-              <div style="margin-top:10px;font-size:14px;color:var(--muted);">
+              <div style="margin-top:10px;font-size:calc(14px * var(--fs));color:var(--text-2);">
                 <b>中文提示：</b>${esc(sense.zh)}<br>
                 <b>目标词义：</b>[${esc(sense.pos)}] ${esc(sense.def)}
               </div>
               <div class="spell-row">
-                <input type="text" class="spell-input" id="spell-input" placeholder="输入原形或例句中的词形，按回车核对..." autocomplete="off" spellcheck="false" />
+                <input type="text" class="spell-input" id="spell-input" placeholder="输入单词原形或例句词形..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" />
                 <button class="btn btn-primary" id="btn-check-spell">核对</button>
+                <button class="btn btn-outline" id="btn-hint-spell">💡 提示</button>
                 <button class="btn btn-outline" id="btn-giveup-spell">看答案</button>
               </div>
-              <div id="spell-feedback" style="margin-top:10px;font-weight:700;font-size:14px;"></div>
+              <div id="spell-feedback" style="margin-top:10px;font-weight:750;font-size:14px;"></div>
             </div>
             <div class="back-details" id="cloze-explain" style="display:none;">
               ${renderSensesHtml(w)}
               ${renderMetaHtml(w)}
-              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
-                <button class="btn btn-primary" id="cloze-next">下一题 →</button>
-              </div>
             </div>
           </div>
         `;
-        document.getElementById("say-uk").onclick = () => speak(w.word, "en-GB");
+        renderStickyBar("");
+        document.getElementById("say-uk").onclick = () => speak(w.word, state.accent);
         const input = document.getElementById("spell-input");
-        setTimeout(() => input && input.focus(), 50);
+        // Avoid auto-popping iPad virtual keyboard over the card on touch devices
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          setTimeout(() => input && input.focus(), 50);
+        }
+        document.getElementById("btn-hint-spell").onclick = () => {
+          if (clozeAnswered) return;
+          clozeHintLen = Math.min(answerForm.length, clozeHintLen + 1);
+          const slot = document.getElementById("cloze-slot");
+          if (slot) slot.textContent = answerForm.slice(0, clozeHintLen) + (clozeHintLen < answerForm.length ? "___" : "");
+          if (input && !input.value) input.placeholder = `提示：${answerForm.slice(0, clozeHintLen)}...`;
+        };
         const checkSpell = (giveUp = false) => {
           if (clozeAnswered) return;
           clozeAnswered = true;
@@ -1074,6 +1760,7 @@
           const fb = document.getElementById("spell-feedback");
           const slot = document.getElementById("cloze-slot");
           if (slot) slot.textContent = answerForm;
+          pushUndoSnapshot(w.id, !ok);
           if (ok) {
             fb.style.color = "var(--emerald)";
             fb.textContent = `✅ 拼写正确！标准词头：${w.word}`;
@@ -1086,9 +1773,10 @@
             sessionStats.retry++;
             activeQueue.push(w.id);
           }
-          speak(w.word, "en-GB");
+          speak(w.word, state.accent);
           document.getElementById("cloze-explain").style.display = "block";
-          document.getElementById("cloze-next").onclick = () => { queuePos++; renderStudyCard(); };
+          renderStickyBar(`<button class="btn btn-primary" id="cloze-next" style="width:100%;min-height:48px;">下一题 →</button>`);
+          document.getElementById("cloze-next").onclick = () => { queuePos++; renderStudyCard(); window.scrollTo({ top: 0, behavior: "smooth" }); };
         };
         document.getElementById("btn-check-spell").onclick = () => checkSpell(false);
         document.getElementById("btn-giveup-spell").onclick = () => checkSpell(true);
@@ -1105,7 +1793,7 @@
 
     function bindMiniSpeak(root) {
       root.querySelectorAll(".mini-speak").forEach(btn => {
-        btn.onclick = (e) => { e.stopPropagation(); speak(btn.dataset.say, "en-US"); };
+        btn.onclick = (e) => { e.stopPropagation(); speak(btn.dataset.say, state.accent); };
       });
     }
 
@@ -1114,25 +1802,35 @@
       cardFlipped = true;
       const trig = document.getElementById("flip-trigger");
       const back = document.getElementById("back-panel");
-      const bar = document.getElementById("rate-bar");
       if (trig) trig.style.display = "none";
       if (back) back.style.display = "block";
-      if (bar) bar.style.display = "grid";
+      renderStickyBar(`
+        <div class="rate-bar">
+          <button class="rate-btn rate-hard" data-rate="hard">陌生·回炉<small>入错词本</small></button>
+          <button class="rate-btn rate-mid" data-rate="mid">模糊·巩固<small>稍后复查</small></button>
+          <button class="rate-btn rate-easy" data-rate="mastered">已掌握 ✓<small>推进下词</small></button>
+        </div>
+      `);
+      document.querySelectorAll("#study-sticky-bar [data-rate]").forEach(btn => {
+        btn.onclick = () => rateAndAdvance(btn.dataset.rate);
+      });
     }
 
     function rateAndAdvance(status) {
       const w = getCurrentWord();
       if (!w) return;
+      const pushedRetry = status === "hard";
+      pushUndoSnapshot(w.id, pushedRetry);
       recordReview(w.id, status);
       if (status === "mastered") {
         sessionStats.mastered++;
       } else {
         sessionStats.retry++;
-        // Re-queue unfamiliar word at the end of current round for reinforcement
-        if (status === "hard") activeQueue.push(w.id);
+        if (pushedRetry) activeQueue.push(w.id);
       }
       queuePos++;
       renderStudyCard();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function handleMcqAnswer(idx) {
@@ -1145,7 +1843,9 @@
         if (mcqOptions[i].correct) btn.classList.add("correct");
         else if (i === idx) btn.classList.add("wrong");
       });
-      if (mcqOptions[idx].correct) {
+      const isRight = mcqOptions[idx].correct;
+      pushUndoSnapshot(w.id, !isRight);
+      if (isRight) {
         recordReview(w.id, "mastered");
         sessionStats.mastered++;
         toast("回答正确！已记录掌握");
@@ -1153,10 +1853,16 @@
         recordReview(w.id, "hard");
         sessionStats.retry++;
         activeQueue.push(w.id);
-        toast("选错了，已加入错词本并在本轮回炉");
+        toast("选错了，已加入错词本回炉");
       }
       document.getElementById("mcq-explain").style.display = "block";
-      document.getElementById("mcq-next").onclick = () => { queuePos++; renderStudyCard(); };
+      renderStickyBar(`
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline" id="mcq-mark-hard" style="color:var(--rose);min-height:48px;">入错词本</button>
+          <button class="btn btn-primary" id="mcq-next" style="flex:1;min-height:48px;">下一题 →</button>
+        </div>
+      `);
+      document.getElementById("mcq-next").onclick = () => { queuePos++; renderStudyCard(); window.scrollTo({ top: 0, behavior: "instant" }); };
       document.getElementById("mcq-mark-hard").onclick = () => {
         recordReview(w.id, "hard");
         activeQueue.push(w.id);
@@ -1171,10 +1877,61 @@
       if (queuePos < activeQueue.length) { queuePos++; renderStudyCard(); }
     };
 
-    // Keyboard shortcuts
+    // ================= TABLET TOUCH SWIPE GESTURE ON FLASHCARD =================
+    (function bindSwipe() {
+      const el = document.getElementById("study-card");
+      let sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
+      el.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target.closest("input, textarea, select")) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        dx = 0; tracking = true; locked = false;
+      }, { passive: true });
+      el.addEventListener("touchmove", (e) => {
+        if (!tracking) return;
+        const cx = e.touches[0].clientX - sx;
+        const cy = e.touches[0].clientY - sy;
+        if (!locked) {
+          if (Math.abs(cy) > Math.abs(cx) && Math.abs(cy) > 12) { tracking = false; return; }
+          if (Math.abs(cx) > 18 && Math.abs(cx) > Math.abs(cy) * 1.4) { locked = true; el.classList.add("swiping"); }
+        }
+        if (locked) {
+          dx = cx;
+          const damp = Math.max(-120, Math.min(120, dx * 0.65));
+          el.style.transform = `translateX(${damp}px)`;
+          el.style.opacity = String(Math.max(0.55, 1 - Math.abs(damp) / 260));
+        }
+      }, { passive: true });
+      el.addEventListener("touchend", () => {
+        if (!tracking) return;
+        tracking = false;
+        el.classList.remove("swiping");
+        if (locked && dx < -68 && queuePos < activeQueue.length - 1) {
+          queuePos++; renderStudyCard();
+        } else if (locked && dx > 68 && queuePos > 0) {
+          queuePos--; renderStudyCard();
+        } else {
+          el.style.transform = "";
+          el.style.opacity = "";
+        }
+      }, { passive: true });
+    })();
+
+    // ================= KEYBOARD SHORTCUTS =================
     document.addEventListener("keydown", (e) => {
-      if (!document.getElementById("view-study").classList.contains("active")) return;
+      if (e.key === "Escape") {
+        if (sheet.classList.contains("open")) { sheet.classList.remove("open"); return; }
+        if (focusActive) { setFocusMode(false); return; }
+      }
       if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.shiftKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        setFocusMode(!focusActive);
+        return;
+      }
+      if (!document.getElementById("view-study").classList.contains("active")) return;
+      if (e.key.toLowerCase() === "z") { performUndo(); return; }
       const w = getCurrentWord();
       if (!w) return;
       if (e.code === "Space") {
@@ -1235,50 +1992,99 @@
 
     function renderDictionary() {
       const list = getFilteredWords();
-      document.getElementById("dict-count").textContent = `共匹配 ${list.length} 个词条（点击任意词条展开全部多义与例句，最多同时渲染前 150 条以保持流畅）`;
+      const showing = Math.min(list.length, dictPageSize);
+      document.getElementById("dict-count").textContent = `共匹配 ${list.length} 个词条（当前显示 ${showing} 条 · 点击词行展开详情或切换掌握状态）`;
       const box = document.getElementById("dict-list");
       box.innerHTML = "";
-      list.slice(0, 150).forEach(w => {
+      list.slice(0, dictPageSize).forEach(w => {
         const st = getStatus(w.id);
         const stBadge = st === "mastered" ? `<span class="pill pill-emerald">已掌握</span>`
           : st === "hard" ? `<span class="pill pill-rose">错词本</span>`
           : st === "mid" ? `<span class="pill pill-amber">模糊</span>`
           : `<span class="pill pill-blue">未学</span>`;
         const row = document.createElement("div");
-        row.className = "dict-row";
+        row.className = `dict-row ${openDictIds.has(w.id) ? "open" : ""}`;
         row.innerHTML = `
           <div class="dict-head">
-            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="dict-word">${esc(w.word)}</span>
-              <span style="font-size:13px;color:var(--muted);font-family:Consolas,monospace;">英 ${esc(w.uk)}</span>
-              <button class="mini-speak" data-say="${esc(w.word)}" title="朗读">🔊</button>
+              <span style="font-size:13px;color:var(--muted);font-family:Consolas,monospace;">${esc(w.uk)}</span>
+              <button class="mini-speak" data-say="${esc(w.word)}" title="朗读" aria-label="朗读单词">🔊</button>
               ${stBadge}
             </div>
-            <span style="font-size:12px;color:var(--muted);">Unit ${String(w.unit).padStart(2, "0")}</span>
+            <span style="font-size:12px;color:var(--muted);font-weight:700;">Unit ${String(w.unit).padStart(2, "0")}</span>
           </div>
-          <div class="dict-brief">${w.senses.map(s => `<b>[${esc(s.pos)}]</b> ${esc(s.def)}`).join(" ｜ ")}</div>
+          <div class="dict-brief ${dictMask ? "masked" : ""}">${w.senses.map(s => `<b>[${esc(s.pos)}]</b> ${esc(s.def)}`).join(" ｜ ")}</div>
           <div class="dict-expand">
             ${renderSensesHtml(w)}
             ${renderMetaHtml(w)}
+            <div class="dict-status-bar">
+              <span style="font-size:12.5px;color:var(--muted);font-weight:700;">快速标记：</span>
+              <button class="btn btn-sm ${st === "hard" ? "btn-rose" : "btn-outline"}" data-setst="hard">陌生/错词</button>
+              <button class="btn btn-sm ${st === "mid" ? "btn-amber" : "btn-outline"}" data-setst="mid">模糊</button>
+              <button class="btn btn-sm ${st === "mastered" ? "btn-emerald" : "btn-outline"}" data-setst="mastered">已掌握 ✓</button>
+            </div>
           </div>
         `;
-        row.querySelector(".dict-head").onclick = (e) => {
-          if (e.target.classList.contains("mini-speak")) return;
-          row.classList.toggle("open");
+        const toggleRowOpen = () => {
+          const isOpen = row.classList.toggle("open");
+          if (isOpen) openDictIds.add(w.id);
+          else openDictIds.delete(w.id);
         };
+        row.querySelector(".dict-head").onclick = (e) => {
+          if (e.target.closest("button")) return;
+          toggleRowOpen();
+        };
+        row.querySelector(".dict-brief").onclick = () => {
+          if (dictMask && !row.classList.contains("peeked") && !row.classList.contains("open")) {
+            row.classList.add("peeked");
+          } else {
+            toggleRowOpen();
+          }
+        };
+        row.querySelectorAll("[data-setst]").forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const y = window.scrollY;
+            recordReview(w.id, btn.dataset.setst);
+            renderDictionary();
+            requestAnimationFrame(() => window.scrollTo(0, y));
+            toast(`已标记 ${w.word}`);
+          };
+        });
         bindMiniSpeak(row);
         box.appendChild(row);
       });
+
+      const moreWrap = document.getElementById("dict-more-wrap");
+      if (list.length > dictPageSize) {
+        moreWrap.innerHTML = `<button class="btn btn-outline" id="btn-dict-more">加载更多（剩余 ${list.length - dictPageSize} 词）</button>`;
+        document.getElementById("btn-dict-more").onclick = () => { dictPageSize += 100; renderDictionary(); };
+      } else {
+        moreWrap.innerHTML = "";
+      }
     }
 
-    document.getElementById("dict-search").oninput = renderDictionary;
-    document.getElementById("dict-unit").onchange = renderDictionary;
-    document.getElementById("dict-status").onchange = renderDictionary;
+    document.getElementById("dict-search").oninput = () => { dictPageSize = 80; renderDictionary(); };
+    document.getElementById("dict-unit").onchange = () => { dictPageSize = 80; renderDictionary(); };
+    document.getElementById("dict-status").onchange = () => { dictPageSize = 80; renderDictionary(); };
+    document.getElementById("btn-dict-mask").onclick = () => {
+      dictMask = !dictMask;
+      document.getElementById("btn-dict-mask").classList.toggle("on", dictMask);
+      renderDictionary();
+    };
     document.getElementById("btn-study-filtered").onclick = () => {
       const list = getFilteredWords();
       if (!list.length) { toast("当前筛选条件下没有词条"); return; }
       startCustomQueue(list.map(w => w.id), `自定义筛选专刷（${list.length} 词）`, "flashcard");
     };
+
+    // ================= BACK TO TOP =================
+    const topBtn = document.getElementById("btn-top");
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 420);
+    }, { passive: true });
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
     // Boot
     renderDashboard();
