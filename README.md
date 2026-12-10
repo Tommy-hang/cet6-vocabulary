@@ -3,8 +3,8 @@
 > 面向已具备高中维克多词典基础、临近 CET-6 考试的备考者打造的 **1,600 核心拓展词汇精学系统**（32 个 Unit × 50 词，累计 **2,091 条考义**、含 **482 个一词多义/熟词僻义词**，辐射 **4,500+ 学术词形**）。
 
 🔗 **在线背测网页（GitHub Pages）**：<https://tommy-hang.github.io/cet6-vocabulary/>  
-✍️ **直通配套写作 & 翻译精背馆（在线网页）**：<https://tommy-hang.github.io/cet6-writing/>  
-📦 **配套写作与翻译语料仓库**：<https://github.com/Tommy-hang/cet6-writing>
+✍️ **直通配套写作 & 翻译语料馆（在线网页）**：<https://tommy-hang.github.io/cet6-writing/>（[仓库](https://github.com/Tommy-hang/cet6-writing)）  
+🎯 **直通真题审题与高分逻辑精讲馆（在线网页）**：<https://tommy-hang.github.io/cet6-writing2/>（[仓库](https://github.com/Tommy-hang/cet6-writing2)）
 
 ---
 
