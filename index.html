@@ -234,9 +234,15 @@
     body.focus-mode header,
     body.focus-mode .bottom-nav,
     body.focus-mode .study-topbar,
-    body.focus-mode .kbd-hints {
+    body.focus-mode .kbd-hints,
+    body.focus-mode .site-license-footer {
       display: none !important;
     }
+    .site-license-footer {
+      margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 11.5px; color: var(--muted); opacity: 0.72; line-height: 1.6;
+    }
+    .site-license-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     body.focus-mode .focus-dock { display: flex; }
     body.focus-mode .focus-top-line { display: block; }
     body.focus-mode #view-study.active .focus-study-strip { display: flex; }
@@ -883,7 +889,7 @@
       <div class="resume-banner" style="margin-bottom:18px;">
         <div>
           <h2 style="font-size:18px;font-weight:850;margin-bottom:4px;">配套学习资源 &amp; 姊妹站直通车</h2>
-          <p style="font-size:13.5px;color:var(--text-2);">全部资源开源托管于 GitHub，支持直接导入 Anki、平板/纸质自测，或一键切换至六级高分写作与翻译精背馆。</p>
+          <p style="font-size:13.5px;color:var(--text-2);">全部学习资料托管于 GitHub（CC BY-NC-ND 4.0，仅供个人免费学习），支持直接导入 Anki、平板/纸质自测，或一键切换至六级高分写作与翻译精背馆。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-primary" href="https://tommy-hang.github.io/cet6-writing/" target="_blank" rel="noopener">✍️ 进入写作 &amp; 翻译精背馆 ↗</a>
@@ -935,6 +941,10 @@
         </div>
       </div>
     </section>
+
+    <footer class="site-license-footer">
+      © 2026 Tommy-hang · 词库内容采用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>（署名·非商用·禁演绎）· 网页代码保留所有权利 · <a href="https://github.com/Tommy-hang/cet6-vocabulary/blob/main/LICENSE" target="_blank" rel="noopener">许可详情</a>
+    </footer>
   </main>
 
   <!-- Mobile & Tablet Portrait Bottom Navigation Dock -->
